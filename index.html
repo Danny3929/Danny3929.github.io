@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dan M. Web apps and PLC programs</title>
+<meta name="description" content="Web apps, Python tools and Siemens PLC programs by Dan M., Nairobi. Live projects with code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,700;112,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top">Dan M.</a>
+  <nav aria-label="Sections">
+    <a href="#apps">Apps</a>
+    <a href="#plc">PLC</a>
+    <a href="#demos">Demos</a>
+    <a class="btn btn-small" href="https://github.com/Danny3929">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>I build web apps and program PLCs.</h1>
+        <p class="lead">Siemens TIA Portal, Python and the web, from Nairobi. Everything below runs, and the code is public.</p>
+        <div class="actions">
+          <a class="btn" href="#apps">See the apps</a>
+          <a class="btn btn-ghost" href="https://github.com/Danny3929">GitHub profile</a>
+        </div>
+      </div>
+      <figure class="rung" aria-label="Ladder rung: pressing Start energises the Motor coil and seals itself in">
+        <svg viewBox="0 0 520 220" role="img">
+          <title>Start/stop seal-in ladder rung</title>
+          <line class="rail" x1="20" y1="20" x2="20" y2="200"/>
+          <line class="rail" x1="500" y1="20" x2="500" y2="200"/>
+          <!-- main rung -->
+          <path class="wire w1" d="M20 80 H110"/>
+          <path class="wire w2" d="M150 80 H250"/>
+          <path class="wire w3" d="M290 80 H380"/>
+          <path class="wire w4" d="M420 80 H500"/>
+          <!-- seal-in branch -->
+          <path class="wire w5" d="M70 80 V160 H110"/>
+          <path class="wire w6" d="M150 160 H200 V80"/>
+          <g class="contact c-start"><line x1="110" y1="62" x2="110" y2="98"/><line x1="150" y1="62" x2="150" y2="98"/><line class="blade" x1="112" y1="80" x2="148" y2="80"/></g>
+          <g class="contact c-stop on"><line x1="250" y1="62" x2="250" y2="98"/><line x1="290" y1="62" x2="290" y2="98"/><line x1="254" y1="96" x2="286" y2="64"/></g>
+          <g class="contact c-seal"><line x1="110" y1="142" x2="110" y2="178"/><line x1="150" y1="142" x2="150" y2="178"/><line class="blade" x1="112" y1="160" x2="148" y2="160"/></g>
+          <g class="coil"><path d="M392 62 Q380 80 392 98"/><path d="M408 62 Q420 80 408 98"/></g>
+          <text x="130" y="44">Start</text><text x="130" y="30" class="addr">%I0.0</text>
+          <text x="270" y="44">Stop</text><text x="270" y="30" class="addr">%I0.1</text>
+          <text x="400" y="44">Motor</text><text x="400" y="30" class="addr">%Q0.0</text>
+          <text x="130" y="204">Motor</text><text x="130" y="190" class="addr">%Q0.0</text>
+        </svg>
+        <figcaption>Press Start: the motor runs and holds itself on. Same logic as my motor lab in TIA Portal.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="apps" class="band off">
+    <div class="wrap">
+      <h2>Apps I built</h2>
+      <p class="lead">Live, in use, and on GitHub.</p>
+
+      <article class="project">
+        <img src="img/plc.webp" alt="PLC Learn app: course modules and a live ladder simulator" width="1280" height="800" loading="lazy">
+        <div class="project-text">
+          <h3>PLC Learn</h3>
+          <p>A TIA Portal course for beginners, from the scan cycle to HMI screens, with drawn figures and a ladder simulator where you flip switches and watch power flow.</p>
+          <p class="stack">HTML, CSS, JavaScript, SVG, installable PWA</p>
+          <p class="links"><a class="btn" href="https://danny3929.github.io/plc-learn/">Open app</a> <a class="btn btn-line" href="https://github.com/Danny3929/plc-learn">View code</a></p>
+        </div>
+      </article>
+
+      <article class="project flip">
+        <img src="img/esa.webp" alt="Stress analysis app showing principal stresses and Mohr's circle" width="1280" height="800" loading="lazy">
+        <div class="project-text">
+          <h3>2D stress analyser</h3>
+          <p>Principal stresses, Mohr's circle and strain-gauge rosettes, computed as you type. Built for the EMT 5203 Experimental Stress Analysis course, with hand-calculated cases checked live in the app and 45 automated tests.</p>
+          <p class="stack">JavaScript, SVG charts, engineering maths</p>
+          <p class="links"><a class="btn" href="https://danny3929.github.io/esa-stress-app/">Open app</a> <a class="btn btn-line" href="https://github.com/Danny3929/esa-stress-app">View code</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="img/directory.webp" alt="Nairobi gyms directory with search, areas and price filters" width="1280" height="800" loading="lazy">
+        <div class="project-text">
+          <h3>Nairobi gyms directory</h3>
+          <p>Search gyms by name, area, distance and monthly price, save favourites and send enquiries. React front end on a Django REST API with login and automated tests.</p>
+          <p class="stack">React, Django REST Framework, PostgreSQL, GitHub Actions</p>
+          <p class="links"><a class="btn" href="https://directory-app-gtyc.vercel.app">Open app</a> <a class="btn btn-line" href="https://github.com/Danny3929/directory-app">View code</a></p>
+        </div>
+      </article>
+
+      <article class="project flip">
+        <img src="img/ros2.webp" alt="ROS 2 Learn app with levels, XP and a lesson path" width="1280" height="800" loading="lazy">
+        <div class="project-text">
+          <h3>ROS 2 Learn</h3>
+          <p>A game-style path into robotics: Linux terminal, Python, then ROS 2 with turtlesim, with XP, levels and a practice terminal.</p>
+          <p class="stack">JavaScript, ROS 2 Humble, WSL</p>
+          <p class="links"><a class="btn" href="https://danny3929.github.io/ros2-learn/">Open app</a> <a class="btn btn-line" href="https://github.com/Danny3929/ros2-learn">View code</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="img/studio.webp" alt="Jenga Studios landing page for a Nairobi brand studio" width="1280" height="800" loading="lazy">
+        <div class="project-text">
+          <h3>Jenga Studios landing page</h3>
+          <p>A full landing page for a fictional Nairobi studio: work filter, pricing toggle, FAQ, contact form, light and dark themes, measured with Lighthouse.</p>
+          <p class="stack">React, Vite, CSS, Vercel</p>
+          <p class="links"><a class="btn" href="https://studio-landing-omega.vercel.app/">Open site</a> <a class="btn btn-line" href="https://github.com/Danny3929/studio-landing">View code</a></p>
+        </div>
+      </article>
+
+      <article class="project flip">
+        <img src="img/evexia.webp" alt="Evexia rehabilitation centre website mock-up" width="1280" height="800" loading="lazy">
+        <div class="project-text">
+          <h3>Evexia clinic mock-up</h3>
+          <p>A website mock-up for a rehabilitation centre: services, consultations and outreach, built as one responsive page.</p>
+          <p class="stack">HTML, CSS</p>
+          <p class="links"><a class="btn" href="https://danny3929.github.io/evexia-ui-mock/">Open site</a> <a class="btn btn-line" href="https://github.com/Danny3929/evexia-ui-mock">View code</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="plc" class="band dark">
+    <div class="wrap">
+      <h2>PLC programs, tested in simulation</h2>
+      <p class="lead">Four Siemens S7-1500 programs in TIA Portal V19. Two in ladder, two in SCL. 47 automatic tests run against the compiled program in PLCSIM Advanced, and all 47 pass.</p>
+      <div class="plc-grid">
+        <figure>
+          <img src="img/lad.webp" alt="Traffic light program in ladder logic, live monitoring in TIA Portal" width="1280" height="674" loading="lazy">
+          <figcaption>Ladder: traffic light with pedestrian button, live in TIA Portal</figcaption>
+        </figure>
+        <figure>
+          <img src="img/scl.webp" alt="Water tank level control written in SCL in TIA Portal" width="1280" height="674" loading="lazy">
+          <figcaption>SCL: water tank level control with alarms and a sensor-fault filter</figcaption>
+        </figure>
+      </div>
+      <table class="plc-table">
+        <caption>What each program does</caption>
+        <thead><tr><th scope="col">Program</th><th scope="col">Language</th><th scope="col">Tests</th></tr></thead>
+        <tbody>
+          <tr><td>Motor forward/reverse with interlock and 3 s dead time</td><td>Ladder</td><td>11 of 11</td></tr>
+          <tr><td>Traffic light with pedestrian button</td><td>Ladder</td><td>10 of 10</td></tr>
+          <tr><td>Water tank: pump control, high and low alarms, sensor fault</td><td>SCL</td><td>16 of 16</td></tr>
+          <tr><td>Conveyor that sorts tall and short boxes, with jam stop</td><td>SCL</td><td>10 of 10</td></tr>
+        </tbody>
+      </table>
+      <p class="links"><a class="btn btn-bright" href="https://github.com/Danny3929/plc-samples">View the PLC code and tests</a></p>
+    </div>
+  </section>
+
+  <section id="demos" class="band light">
+    <div class="wrap">
+      <h2>Demo projects</h2>
+      <p class="lead">Made to show what I can build for you. The businesses and data are made up.</p>
+      <ul class="demos">
+        <li>
+          <img src="img/cafe.webp" alt="Mlima Coffee House demo website with a barista at work" width="1280" height="800" loading="lazy">
+          <h3>Mlima Coffee House</h3>
+          <p>Café website with a menu in shillings, opening hours and a table booking form.</p>
+          <p class="links"><a href="https://danny3929.github.io/mlima-coffee/">Open site</a> <a href="https://github.com/Danny3929/mlima-coffee">Code</a></p>
+        </li>
+        <li>
+          <img src="img/invoice.webp" alt="Risiti invoice maker with a live A4 preview" width="1280" height="800" loading="lazy">
+          <h3>Risiti invoice maker</h3>
+          <p>Quotes and invoices with 16% VAT, discounts and M-Pesa details, saved as a PDF.</p>
+          <p class="links"><a href="https://danny3929.github.io/risiti-invoice/">Open app</a> <a href="https://github.com/Danny3929/risiti-invoice">Code</a></p>
+        </li>
+        <li>
+          <img src="img/csv.webp" alt="Safisha tool cleaning a messy customer spreadsheet" width="1280" height="800" loading="lazy">
+          <h3>Safisha spreadsheet cleaner</h3>
+          <p>Fixes names, +254 phone numbers, dates and amounts, and removes duplicate rows.</p>
+          <p class="links"><a href="https://danny3929.github.io/safisha-csv/">Open app</a> <a href="https://github.com/Danny3929/safisha-csv">Code</a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Dan M., Nairobi. Code on <a href="https://github.com/Danny3929">GitHub</a>. I use AI tools to work faster and check everything I ship.</p>
+</footer>
+</body>
+</html>
